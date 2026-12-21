@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Grandpa Paradox</title>
+<style>
+body {
+  background-color: #0a0a0f;
+  color: #a8a8b3;
+  font-family: Georgia, serif;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 15px;
+  border: 1px solid #262633;
+}
+
+header {
+  text-align: center;
+  border-bottom: 1px solid #2e2e3d;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  color: #c2c2cc;
+  margin: 5px 0;
+  font-size: 30px;
+}
+
+.subheading {
+  color: #7a7a85;
+  font-size: 16px;
+  margin: 0;
+  font-style: italic;
+}
+
+section {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #22222e;
+}
+
+section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+h2 {
+  color: #b8b8c4;
+  font-size: 21px;
+  margin-top: 0;
+  margin-bottom: 10px;
+  text-decoration: underline;
+}
+
+p {
+  color: #a8a8b3;
+  margin: 10px 0;
+}
+
+.muted {
+  color: #7a7a85;
+}
+
+ul {
+  padding-left: 22px;
+  color: #a8a8b3;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+.time-visual {
+  text-align: center;
+  margin: 18px 0;
+}
+
+.time-box {
+  display: inline-block;
+  border: 1px solid #7a7a85;
+  padding: 10px 20px;
+  margin: 5px 8px;
+  color: #a8a8b3;
+  font-family: "Courier New", monospace;
+}
+
+.time-arrow {
+  margin-top: 8px;
+  color: #7a7a85;
+  font-family: "Courier New", monospace;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.dimension-diagram {
+  margin: 16px 0;
+  text-align: center;
+}
+
+.dim-root {
+  display: inline-block;
+  border: 1px solid #7a7a85;
+  padding: 5px 14px;
+  color: #c2c2cc;
+  font-family: "Courier New", monospace;
+}
+
+.dim-arrows {
+  color: #7a7a85;
+  font-family: "Courier New", monospace;
+  margin: 4px 0;
+}
+
+.dim-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+.dim-table td {
+  width: 33.33%;
+  border: 1px solid #353545;
+  padding: 10px;
+  vertical-align: top;
+  text-align: center;
+  color: #7a7a85;
+  font-size: 14px;
+}
+
+.dim-title {
+  display: block;
+  color: #a8a8b3;
+  font-weight: bold;
+  font-family: "Courier New", monospace;
+  margin-bottom: 6px;
+}
+
+.diagram-box {
+  text-align: center;
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid #2b2b38;
+  background-color: #0d0d14;
+}
+
+.diagram-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #7a7a85;
+  font-family: "Courier New", monospace;
+}
+
+.canvas-wrapper {
+  text-align: center;
+  margin: 18px 0;
+}
+
+#timelineCanvas {
+  border: 1px solid #3d3d4f;
+  background-color: #03050c;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.canvas-buttons {
+  margin-top: 12px;
+}
+
+.btn-do {
+  background-color: #888888;
+  color: #000000;
+  border: 1px solid #a0a0a0;
+  padding: 8px 16px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.btn-reset {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #cccccc;
+  padding: 8px 16px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.final-question {
+  text-align: center;
+  font-size: 22px;
+  color: #9e9ea8;
+  margin: 22px 0 10px 0;
+  padding: 10px;
+  border-top: 1px dashed #333344;
+  border-bottom: 1px dashed #333344;
+}
+
+.game-section {
+  text-align: center;
+}
+
+.game-start-btn {
+  background-color: #12121c;
+  color: #a8a8b3;
+  border: 2px solid #7a7a85;
+  padding: 10px 22px;
+  font-family: "Courier New", monospace;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#gameArea {
+  display: none;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #353545;
+  background-color: #0d0d15;
+}
+
+.game-btn {
+  background-color: #1a1a26;
+  color: #a8a8b3;
+  border: 1px solid #7a7a85;
+  padding: 8px 14px;
+  margin: 6px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#gameOutput {
+  margin-top: 14px;
+  font-family: "Courier New", monospace;
+  color: #a8a8b3;
+}
+
+.story-line {
+  margin: 6px 0;
+}
+
+.story-arrow {
+  color: #7a7a85;
+  font-size: 18px;
+  margin: 4px 0;
+}
+
+#playAgainBtn {
+  display: none;
+  margin-top: 16px;
+  background-color: #888888;
+  color: #000000;
+  border: 1px solid #aaaaaa;
+  padding: 7px 16px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>The Grandpa Paradox</h1>
+    <p class="subheading">Question from Past</p>
+  </header>
+
+  <section>
+    <h2>What is Time?</h2>
+    <p>Time is a fundamental dimension in which events occur in sequence, allowing us to measure the duration between them and understand change. It provides a framework for describing the past, present &amp; future and is an essential part of how we understand physical processes.</p>
+    <div class="time-visual">
+      <div>
+        <span class="time-box">Past</span>
+        <span class="time-box">Present</span>
+        <span class="time-box">Future</span>
+      </div>
+      <div class="time-arrow">---------------------------&gt;</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Time as 4th Dimension</h2>
+    <p>According to my research, time is considered as the 4th Dimension in our reality. To understand it better, we need to understand what a Dimension is.</p>
+    <p><strong>Dimension:</strong> It is the number of parameters or coordinates that are needed to define the position of a point.</p>
+    <div class="dimension-diagram">
+      <div class="dim-root">Dimension</div>
+      <div class="dim-arrows">/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \</div>
+      <table class="dim-table">
+        <tr>
+          <td>
+            <span class="dim-title">1D</span>
+            As the name suggests, you got only one direction — either go straight or back.
+          </td>
+          <td>
+            <span class="dim-title">2D</span>
+            Straight and up — 4 directions.
+          </td>
+          <td>
+            <span class="dim-title">3D</span>
+            Adds height / depth.
+          </td>
+        </tr>
+      </table>
+    </div>
+    <p>Now with this understanding we can move forward. It is said that a 4-dimensional being can view past, present, and future all at once, just like how we see height and width. General relativity can allow us to slow down time even as a 3-dimensional being by moving at the speed of light.</p>
+    <p class="muted">Now a question might arrive in your mind: How did time even begin?</p>
+  </section>
+
+  <section>
+    <h2>The Big Bang</h2>
+    <p>The Big Bang is the scientific model explaining the origin and evolution of the universe. It describes how the universe began approximately 13.8 billion years ago in an extremely hot and dense state, followed by a rapid expansion of space. As the universe expanded, it gradually cooled, allowing matter, stars, and galaxies to form over time.</p>
+    <p>It is questionable to ask if time existed before the Big Bang and how it happened, but maybe you will find it.</p>
+    <div class="diagram-box">
+      <svg width="260" height="110" viewBox="0 0 260 110">
+        <defs>
+          <radialGradient id="bangGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="45%" stop-color="#b8b8d8" />
+            <stop offset="100%" stop-color="#0d0d14" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="38" cy="55" r="18" fill="url(#bangGlow)" />
+        <circle cx="38" cy="55" r="4" fill="#ffffff" />
+        <line x1="25" y1="55" x2="18" y2="55" stroke="#7a7a85" stroke-width="1" />
+        <line x1="29" y1="45" x2="23" y2="39" stroke="#7a7a85" stroke-width="1" />
+        <line x1="29" y1="65" x2="23" y2="71" stroke="#7a7a85" stroke-width="1" />
+        <path d="M 42 53 Q 110 25 220 18" fill="none" stroke="#a8a8b3" stroke-width="1.5" />
+        <path d="M 42 57 Q 110 85 220 92" fill="none" stroke="#a8a8b3" stroke-width="1.5" />
+        <ellipse cx="220" cy="55" rx="14" ry="37" fill="none" stroke="#7a7a85" stroke-width="1.5" />
+        <circle cx="115" cy="48" r="1.5" fill="#7a7a85" />
+        <circle cx="145" cy="62" r="2" fill="#a8a8b3" />
+        <circle cx="178" cy="40" r="1.5" fill="#a8a8b3" />
+        <circle cx="188" cy="70" r="1.5" fill="#7a7a85" />
+        <circle cx="155" cy="50" r="1" fill="#7a7a85" />
+      </svg>
+      <span class="diagram-label">Big Bang diagram</span>
+    </div>
+    <p>It is said that the first nuclei formed within a few minutes, and the first atoms and light formed approx. 380,000 years later.</p>
+  </section>
+
+  <section>
+    <h2>Superposition</h2>
+    <p>Now this is a topic not related to the previous topics, but it will be used in the future, I promise. It is a fundamental principle of quantum mechanics in which a quantum system can exist in a combination of multiple possible states simultaneously until a measurement is made. This phenomenon is demonstrated by the double-slit experiment, where particles such as electrons and photons produce an interference pattern when their paths are not measured. In the many-worlds interpretation, superposition is sometimes explained through the idea of branching realities, where different possible outcomes correspond to different branches of reality.</p>
+    <ul>
+      <li>It may not prove branching, or maybe it does — I don't know.</li>
+    </ul>
+    <div class="diagram-box">
+      <svg width="260" height="120" viewBox="0 0 260 120">
+        <circle cx="24" cy="60" r="4" fill="#a8a8b3" />
+        <line x1="28" y1="60" x2="115" y2="42" stroke="#7a7a85" stroke-width="1.2" stroke-dasharray="4,3" />
+        <line x1="28" y1="60" x2="115" y2="78" stroke="#7a7a85" stroke-width="1.2" stroke-dasharray="4,3" />
+        <rect x="115" y="15" width="6" height="20" fill="#a8a8b3" />
+        <rect x="115" y="48" width="6" height="24" fill="#a8a8b3" />
+        <rect x="115" y="85" width="6" height="20" fill="#a8a8b3" />
+        <line x1="121" y1="42" x2="228" y2="30" stroke="#a8a8b3" stroke-width="1" />
+        <line x1="121" y1="42" x2="228" y2="60" stroke="#a8a8b3" stroke-width="1" />
+        <line x1="121" y1="78" x2="228" y2="60" stroke="#a8a8b3" stroke-width="1" />
+        <line x1="121" y1="78" x2="228" y2="90" stroke="#a8a8b3" stroke-width="1" />
+        <rect x="228" y="15" width="6" height="90" fill="none" stroke="#a8a8b3" stroke-width="1.5" />
+        <line x1="230" y1="28" x2="232" y2="34" stroke="#ffffff" stroke-width="2" />
+        <line x1="230" y1="56" x2="232" y2="64" stroke="#ffffff" stroke-width="2" />
+        <line x1="230" y1="86" x2="232" y2="92" stroke="#ffffff" stroke-width="2" />
+      </svg>
+      <span class="diagram-label">Double-slit diagram</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>The Grandpa Paradox</h2>
+    <p>It is a very funny paradox, I find it funny and it is very simple. Imagine you made a time machine and travelled back to the past, and then you somehow stopped your grandpa from having kids. Now because your grandpa didn't have any kids, your father wasn't born, and eventually you weren't either. And because you weren't born, you didn't go back to stop your grandpa, so now your grandpa has kids, you are born, and now you stop your grandpa.</p>
+    <p>So I guess you are confused now, and you should be. I think it is explainable by branching. Let's see branching — it is a phenomenon of timeline branching.</p>
+    <div class="canvas-wrapper">
+      <canvas id="timelineCanvas" width="620" height="260"></canvas>
+      <div class="canvas-buttons">
+        <button class="btn-do" onclick="addBranch()">Do Something</button>
+        <button class="btn-reset" onclick="resetTimeline()">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Time Travel</h2>
+    <ul>
+      <li>Now can we really time travel? Tbh yes, we can by moving at light speed. But you can only go into others' future, not yours, and you can't go into the past.</li>
+      <li>And even if you could go into the past, should you go? I think not, as it is a bad idea because you might get trapped in a branched timeline.</li>
+    </ul>
+    <p>With this question I would like to end the page:</p>
+    <p class="final-question">Is Time Travel really worth the risk?</p>
+  </section>
+
+  <section class="game-section">
+    <button class="game-start-btn" onclick="openGame()">Time Travel Game</button>
+    <div id="gameArea">
+      <p id="gamePrompt">You go back in the past. You do...</p>
+      <div id="choiceButtons">
+        <button class="game-btn" onclick="chooseStop()">Stop a family from dying</button>
+        <button class="game-btn" onclick="chooseNothing()">Do nothing</button>
+      </div>
+      <div id="gameOutput"></div>
+      <button id="playAgainBtn" onclick="resetGame()">Play Again</button>
+    </div>
+  </section>
+</div>
+
+<script>
+var canvas = document.getElementById("timelineCanvas");
+var ctx = canvas.getContext("2d");
+
+var stars = [];
+for (var s = 0; s < 55; s++) {
+  stars.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.2 + 0.3,
+    a: Math.random() * 0.5 + 0.15
+  });
+}
+
+var mainTimeline = [];
+function buildMainTimeline() {
+  mainTimeline = [];
+  var steps = 40;
+  var midY = canvas.height / 2;
+  for (var i = 0; i <= steps; i++) {
+    var x = (canvas.width / steps) * i;
+    var y = midY + Math.sin(i * 0.45) * 3 + (Math.random() - 0.5) * 2;
+    mainTimeline.push({ x: x, y: y });
+  }
+}
+
+var branches = [];
+
+function drawEnergyLine(points, coreWidth, glowWidth, glowColor) {
+  if (points.length < 2) return;
+
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  for (var i = 1; i < points.length; i++) {
+    ctx.lineTo(points[i].x, points[i].y);
+  }
+  ctx.strokeStyle = glowColor;
+  ctx.lineWidth = glowWidth;
+  ctx.shadowColor = glowColor;
+  ctx.shadowBlur = 18;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  for (var j = 1; j < points.length; j++) {
+    ctx.lineTo(points[j].x, points[j].y);
+  }
+  ctx.strokeStyle = "#e8f4ff";
+  ctx.lineWidth = coreWidth;
+  ctx.shadowColor = "#99ccff";
+  ctx.shadowBlur = 8;
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawTimeline() {
+  ctx.fillStyle = "#03050c";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  for (var i = 0; i < stars.length; i++) {
+    ctx.fillStyle = "rgba(190, 205, 255, " + stars[i].a + ")";
+    ctx.beginPath();
+    ctx.arc(stars[i].x, stars[i].y, stars[i].r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  drawEnergyLine(mainTimeline, 2.2, 5.5, "#7888ff");
+
+  for (var b = 0; b < branches.length; b++) {
+    drawEnergyLine(
+      branches[b].points,
+      branches[b].coreWidth,
+      branches[b].glowWidth,
+      branches[b].color
+    );
+  }
+}
+
+function makeJaggedPath(startX, startY, dir, steps) {
+  var pts = [{ x: startX, y: startY }];
+  var cx = startX;
+  var cy = startY;
+  for (var i = 0; i < steps; i++) {
+    cx += 6 + Math.random() * 11;
+    cy += dir * (3 + Math.random() * 7) + (Math.random() - 0.5) * 9;
+    if (cx > canvas.width - 4) cx = canvas.width - 4;
+    if (cy < 6) cy = 6;
+    if (cy > canvas.height - 6) cy = canvas.height - 6;
+    pts.push({ x: cx, y: cy });
+    if (cx >= canvas.width - 4 || cy <= 6 || cy >= canvas.height - 6) {
+      break;
+    }
+  }
+  return pts;
+}
+
+function addBranch() {
+  var startPoint;
+  var fromMain = branches.length === 0 || Math.random() < 0.55;
+
+  if (fromMain) {
+    var idx = Math.floor(Math.random() * (mainTimeline.length - 10)) + 4;
+    startPoint = mainTimeline[idx];
+  } else {
+    var parent = branches[Math.floor(Math.random() * branches.length)];
+    var pIdx = Math.floor(Math.random() * Math.max(1, parent.points.length - 3)) + 1;
+    if (pIdx >= parent.points.length) {
+      pIdx = parent.points.length - 1;
+    }
+    startPoint = parent.points[pIdx];
+  }
+
+  var dir = Math.random() < 0.5 ? -1 : 1;
+  if (startPoint.y < 55) dir = 1;
+  if (startPoint.y > canvas.height - 55) dir = -1;
+
+  var steps = Math.floor(Math.random() * 12) + 12;
+  var newPoints = makeJaggedPath(startPoint.x, startPoint.y, dir, steps);
+  var colors = ["#6fa8ff", "#9b6bff", "#7b8cff", "#b07aff"];
+  var chosenColor = colors[Math.floor(Math.random() * colors.length)];
+
+  branches.push({
+    points: newPoints,
+    coreWidth: fromMain ? 1.5 : 1.0,
+    glowWidth: fromMain ? 4.0 : 2.8,
+    color: chosenColor
+  });
+
+  if (newPoints.length > 6) {
+    var forkPoint = newPoints[Math.floor(newPoints.length / 2)];
+    var subDir = Math.random() < 0.5 ? dir : -dir;
+    var subPoints = makeJaggedPath(forkPoint.x, forkPoint.y, subDir, 6);
+    branches.push({
+      points: subPoints,
+      coreWidth: 0.8,
+      glowWidth: 2.2,
+      color: chosenColor
+    });
+  }
+
+  drawTimeline();
+}
+
+function resetTimeline() {
+  branches = [];
+  buildMainTimeline();
+  drawTimeline();
+}
+
+buildMainTimeline();
+drawTimeline();
+
+var gameTimers = [];
+
+function clearGameTimers() {
+  for (var i = 0; i < gameTimers.length; i++) {
+    clearTimeout(gameTimers[i]);
+  }
+  gameTimers = [];
+}
+
+function openGame() {
+  var area = document.getElementById("gameArea");
+  area.style.display = "block";
+  resetGame();
+}
+
+function resetGame() {
+  clearGameTimers();
+  document.getElementById("choiceButtons").style.display = "block";
+  document.getElementById("gameOutput").innerHTML = "";
+  document.getElementById("playAgainBtn").style.display = "none";
+}
+
+function showLinesSequentially(lines) {
+  clearGameTimers();
+  document.getElementById("choiceButtons").style.display = "none";
+  var output = document.getElementById("gameOutput");
+  output.innerHTML = "";
+
+  function showStep(index) {
+    if (index > 0) {
+      var arrow = document.createElement("div");
+      arrow.className = "story-arrow";
+      arrow.textContent = "↓";
+      output.appendChild(arrow);
+    }
+
+    var lineEl = document.createElement("div");
+    lineEl.className = "story-line";
+    lineEl.textContent = lines[index];
+    output.appendChild(lineEl);
+
+    if (index + 1 < lines.length) {
+      var t = setTimeout(function() {
+        showStep(index + 1);
+      }, 1000);
+      gameTimers.push(t);
+    } else {
+      var endTimer = setTimeout(function() {
+        document.getElementById("playAgainBtn").style.display = "inline-block";
+      }, 600);
+      gameTimers.push(endTimer);
+    }
+  }
+
+  showStep(0);
+}
+
+function chooseStop() {
+  showLinesSequentially([
+    "The family survives.",
+    "They eventually become kidnappers.",
+    "They kidnap you.",
+    "You never survived.",
+    "See, the past is really confusing, isn't it?"
+  ]);
+}
+
+function chooseNothing() {
+  showLinesSequentially([
+    "You watch quietly and change nothing.",
+    "You return to the present safely. Maybe leaving the past alone is better."
+  ]);
+}
+</script>
+
+</body>
+</html>
