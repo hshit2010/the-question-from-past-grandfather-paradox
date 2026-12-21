@@ -1,0 +1,263 @@
+body {
+  background-color: #0a0a0f;
+  color: #a8a8b3;
+  font-family: Georgia, serif;
+  margin: 0;
+  padding: 20px;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 15px;
+  border: 1px solid #262633;
+}
+
+header {
+  text-align: center;
+  border-bottom: 1px solid #2e2e3d;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  color: #c2c2cc;
+  margin: 5px 0;
+  font-size: 30px;
+}
+
+.subheading {
+  color: #7a7a85;
+  font-size: 16px;
+  margin: 0;
+  font-style: italic;
+}
+
+section {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #22222e;
+}
+
+section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+h2 {
+  color: #b8b8c4;
+  font-size: 21px;
+  margin-top: 0;
+  margin-bottom: 10px;
+  text-decoration: underline;
+}
+
+p {
+  color: #a8a8b3;
+  margin: 10px 0;
+}
+
+.muted {
+  color: #7a7a85;
+}
+
+ul {
+  padding-left: 22px;
+  color: #a8a8b3;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+.time-visual {
+  text-align: center;
+  margin: 18px 0;
+}
+
+.time-box {
+  display: inline-block;
+  border: 1px solid #7a7a85;
+  padding: 10px 20px;
+  margin: 5px 8px;
+  color: #a8a8b3;
+  font-family: "Courier New", monospace;
+}
+
+.time-arrow {
+  margin-top: 8px;
+  color: #7a7a85;
+  font-family: "Courier New", monospace;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.dimension-diagram {
+  margin: 16px 0;
+  text-align: center;
+}
+
+.dim-root {
+  display: inline-block;
+  border: 1px solid #7a7a85;
+  padding: 5px 14px;
+  color: #c2c2cc;
+  font-family: "Courier New", monospace;
+}
+
+.dim-arrows {
+  color: #7a7a85;
+  font-family: "Courier New", monospace;
+  margin: 4px 0;
+}
+
+.dim-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+}
+
+.dim-table td {
+  width: 33.33%;
+  border: 1px solid #353545;
+  padding: 10px;
+  vertical-align: top;
+  text-align: center;
+  color: #7a7a85;
+  font-size: 14px;
+}
+
+.dim-title {
+  display: block;
+  color: #a8a8b3;
+  font-weight: bold;
+  font-family: "Courier New", monospace;
+  margin-bottom: 6px;
+}
+
+.diagram-box {
+  text-align: center;
+  margin: 16px 0;
+  padding: 12px;
+  border: 1px solid #2b2b38;
+  background-color: #0d0d14;
+}
+
+.diagram-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #7a7a85;
+  font-family: "Courier New", monospace;
+}
+
+.canvas-wrapper {
+  text-align: center;
+  margin: 18px 0;
+}
+
+#timelineCanvas {
+  border: 1px solid #3d3d4f;
+  background-color: #03050c;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.canvas-buttons {
+  margin-top: 12px;
+}
+
+.btn-do {
+  background-color: #888888;
+  color: #000000;
+  border: 1px solid #a0a0a0;
+  padding: 8px 16px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.btn-reset {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #cccccc;
+  padding: 8px 16px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.final-question {
+  text-align: center;
+  font-size: 22px;
+  color: #9e9ea8;
+  margin: 22px 0 10px 0;
+  padding: 10px;
+  border-top: 1px dashed #333344;
+  border-bottom: 1px dashed #333344;
+}
+
+.game-section {
+  text-align: center;
+}
+
+.game-start-btn {
+  background-color: #12121c;
+  color: #a8a8b3;
+  border: 2px solid #7a7a85;
+  padding: 10px 22px;
+  font-family: "Courier New", monospace;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#gameArea {
+  display: none;
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #353545;
+  background-color: #0d0d15;
+}
+
+.game-btn {
+  background-color: #1a1a26;
+  color: #a8a8b3;
+  border: 1px solid #7a7a85;
+  padding: 8px 14px;
+  margin: 6px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#gameOutput {
+  margin-top: 14px;
+  font-family: "Courier New", monospace;
+  color: #a8a8b3;
+}
+
+.story-line {
+  margin: 6px 0;
+}
+
+.story-arrow {
+  color: #7a7a85;
+  font-size: 18px;
+  margin: 4px 0;
+}
+
+#playAgainBtn {
+  display: none;
+  margin-top: 16px;
+  background-color: #888888;
+  color: #000000;
+  border: 1px solid #aaaaaa;
+  padding: 7px 16px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+}
